@@ -3,7 +3,13 @@
 use Illuminate\Support\Str;
 
 $mysqlSslCa = env('MYSQL_ATTR_SSL_CA');
-$mysqlUsesSsl = env('DB_CONNECTION') === 'mysql';
+$mysqlUsesSsl = in_array(env('DB_CONNECTION'), ['mysql', 'mariadb'], true);
+$mysqlSslCaConstant = PHP_VERSION_ID >= 80500 && class_exists('\Pdo\Mysql', false)
+    ? \Pdo\Mysql::ATTR_SSL_CA
+    : \PDO::MYSQL_ATTR_SSL_CA;
+$mysqlSslVerifyConstant = PHP_VERSION_ID >= 80500 && class_exists('\Pdo\Mysql', false)
+    ? \Pdo\Mysql::ATTR_SSL_VERIFY_SERVER_CERT
+    : \PDO::MYSQL_ATTR_SSL_VERIFY_SERVER_CERT;
 
 if ($mysqlUsesSsl) {
     if (!is_string($mysqlSslCa) || trim($mysqlSslCa) === '') {
@@ -57,7 +63,7 @@ return [
 
         'mysql' => [
             'driver' => 'mysql',
-            'url' => env('DB_URL'),
+            'url' => null,
             'host' => env('DB_HOST', '127.0.0.1'),
             'port' => env('DB_PORT', '3306'),
             'database' => env('DB_DATABASE', 'laravel'),
@@ -70,15 +76,17 @@ return [
             'prefix_indexes' => true,
             'strict' => true,
             'engine' => null,
-            'options' => extension_loaded('pdo_mysql') ? array_filter([
-                (PHP_VERSION_ID >= 80500 ? \Pdo\Mysql::ATTR_SSL_CA : \PDO::MYSQL_ATTR_SSL_CA) => $mysqlUsesSsl ? $mysqlSslCa : env('MYSQL_ATTR_SSL_CA'),
-                (PHP_VERSION_ID >= 80500 ? \Pdo\Mysql::ATTR_SSL_VERIFY_SERVER_CERT : \PDO::MYSQL_ATTR_SSL_VERIFY_SERVER_CERT) => true,
-            ]) : [],
+            'options' => extension_loaded('pdo_mysql') && $mysqlUsesSsl
+                ? [
+                    $mysqlSslCaConstant => $mysqlSslCa,
+                    $mysqlSslVerifyConstant => true,
+                ]
+                : [],
         ],
 
         'mariadb' => [
             'driver' => 'mariadb',
-            'url' => env('DB_URL'),
+            'url' => null,
             'host' => env('DB_HOST', '127.0.0.1'),
             'port' => env('DB_PORT', '3306'),
             'database' => env('DB_DATABASE', 'laravel'),
@@ -91,10 +99,12 @@ return [
             'prefix_indexes' => true,
             'strict' => true,
             'engine' => null,
-            'options' => extension_loaded('pdo_mysql') ? array_filter([
-                (PHP_VERSION_ID >= 80500 ? \Pdo\Mysql::ATTR_SSL_CA : \PDO::MYSQL_ATTR_SSL_CA) => $mysqlUsesSsl ? $mysqlSslCa : env('MYSQL_ATTR_SSL_CA'),
-                (PHP_VERSION_ID >= 80500 ? \Pdo\Mysql::ATTR_SSL_VERIFY_SERVER_CERT : \PDO::MYSQL_ATTR_SSL_VERIFY_SERVER_CERT) => true,
-            ]) : [],
+            'options' => extension_loaded('pdo_mysql') && $mysqlUsesSsl
+                ? [
+                    $mysqlSslCaConstant => $mysqlSslCa,
+                    $mysqlSslVerifyConstant => true,
+                ]
+                : [],
         ],
 
         'pgsql' => [
