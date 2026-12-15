@@ -35,7 +35,7 @@ php artisan test
 2. Buat Web Service Docker melalui `render.yaml`.
 3. Tambahkan MySQL cloud yang kompatibel.
 4. Isi `APP_KEY`, `APP_ENV`, `APP_DEBUG`, `APP_URL`, `DB_HOST`, `DB_PORT`, `DB_DATABASE`, `DB_USERNAME`, dan `DB_PASSWORD`.
-   Render juga harus memakai `MYSQL_ATTR_SSL_CA=/etc/ssl/certs/ca-certificates.crt` dan `MYSQL_ATTR_SSL_VERIFY_SERVER_CERT=true` agar koneksi TiDB Cloud memakai TLS yang tervalidasi.
+   Tambahkan sertifikat TiDB sebagai Render Secret File dengan lokasi `/etc/secrets/tidb-ca.pem`, lalu atur `MYSQL_ATTR_SSL_CA=/etc/secrets/tidb-ca.pem`. Gunakan port TiDB `4000`.
 5. Jalankan:
 
 ```bash

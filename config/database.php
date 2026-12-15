@@ -2,6 +2,18 @@
 
 use Illuminate\Support\Str;
 
+$mysqlSslCa = env('MYSQL_ATTR_SSL_CA');
+$mysqlUsesSsl = env('DB_CONNECTION') === 'mysql';
+
+if ($mysqlUsesSsl) {
+    if (!is_string($mysqlSslCa) || trim($mysqlSslCa) === '') {
+        throw new RuntimeException('MYSQL_ATTR_SSL_CA wajib diatur untuk koneksi MySQL produksi.');
+    }
+    if (!is_file($mysqlSslCa) || !is_readable($mysqlSslCa)) {
+        throw new RuntimeException("Sertifikat CA TiDB tidak dapat dibaca: {$mysqlSslCa}");
+    }
+}
+
 return [
 
     /*
@@ -59,11 +71,8 @@ return [
             'strict' => true,
             'engine' => null,
             'options' => extension_loaded('pdo_mysql') ? array_filter([
-                (PHP_VERSION_ID >= 80500 ? \Pdo\Mysql::ATTR_SSL_CA : \PDO::MYSQL_ATTR_SSL_CA) => env('MYSQL_ATTR_SSL_CA'),
-                (PHP_VERSION_ID >= 80500 ? \Pdo\Mysql::ATTR_SSL_VERIFY_SERVER_CERT : \PDO::MYSQL_ATTR_SSL_VERIFY_SERVER_CERT) =>
-                    env('MYSQL_ATTR_SSL_VERIFY_SERVER_CERT') === null
-                        ? null
-                        : filter_var(env('MYSQL_ATTR_SSL_VERIFY_SERVER_CERT'), FILTER_VALIDATE_BOOLEAN),
+                (PHP_VERSION_ID >= 80500 ? \Pdo\Mysql::ATTR_SSL_CA : \PDO::MYSQL_ATTR_SSL_CA) => $mysqlUsesSsl ? $mysqlSslCa : env('MYSQL_ATTR_SSL_CA'),
+                (PHP_VERSION_ID >= 80500 ? \Pdo\Mysql::ATTR_SSL_VERIFY_SERVER_CERT : \PDO::MYSQL_ATTR_SSL_VERIFY_SERVER_CERT) => true,
             ]) : [],
         ],
 
@@ -83,11 +92,8 @@ return [
             'strict' => true,
             'engine' => null,
             'options' => extension_loaded('pdo_mysql') ? array_filter([
-                (PHP_VERSION_ID >= 80500 ? \Pdo\Mysql::ATTR_SSL_CA : \PDO::MYSQL_ATTR_SSL_CA) => env('MYSQL_ATTR_SSL_CA'),
-                (PHP_VERSION_ID >= 80500 ? \Pdo\Mysql::ATTR_SSL_VERIFY_SERVER_CERT : \PDO::MYSQL_ATTR_SSL_VERIFY_SERVER_CERT) =>
-                    env('MYSQL_ATTR_SSL_VERIFY_SERVER_CERT') === null
-                        ? null
-                        : filter_var(env('MYSQL_ATTR_SSL_VERIFY_SERVER_CERT'), FILTER_VALIDATE_BOOLEAN),
+                (PHP_VERSION_ID >= 80500 ? \Pdo\Mysql::ATTR_SSL_CA : \PDO::MYSQL_ATTR_SSL_CA) => $mysqlUsesSsl ? $mysqlSslCa : env('MYSQL_ATTR_SSL_CA'),
+                (PHP_VERSION_ID >= 80500 ? \Pdo\Mysql::ATTR_SSL_VERIFY_SERVER_CERT : \PDO::MYSQL_ATTR_SSL_VERIFY_SERVER_CERT) => true,
             ]) : [],
         ],
 

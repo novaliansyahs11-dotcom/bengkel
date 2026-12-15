@@ -27,6 +27,9 @@ RUN set -eux; \
 WORKDIR /var/www/html
 COPY . .
 RUN composer install --no-dev --optimize-autoloader --no-interaction
+COPY docker/entrypoint.sh /usr/local/bin/app-entrypoint
+RUN chmod +x /usr/local/bin/app-entrypoint
 
 EXPOSE 10000
-CMD ["sh", "-c", "php artisan config:cache && php artisan serve --host=0.0.0.0 --port=${PORT:-10000}"]
+ENTRYPOINT ["app-entrypoint"]
+CMD ["php", "artisan", "serve", "--host=0.0.0.0", "--port=10000"]

@@ -17,7 +17,7 @@ services:
       - key: DB_HOST
         sync: false
       - key: DB_PORT
-        value: 3306
+        value: 4000
       - key: DB_DATABASE
         sync: false
       - key: DB_USERNAME
@@ -25,9 +25,7 @@ services:
       - key: DB_PASSWORD
         sync: false
       - key: MYSQL_ATTR_SSL_CA
-        value: /etc/ssl/certs/ca-certificates.crt
-      - key: MYSQL_ATTR_SSL_VERIFY_SERVER_CERT
-        value: true
+        value: /etc/secrets/tidb-ca.pem
       - key: SESSION_DRIVER
         value: file
       - key: CACHE_STORE
