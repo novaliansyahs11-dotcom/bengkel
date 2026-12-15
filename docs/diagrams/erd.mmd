@@ -1,0 +1,10 @@
+erDiagram
+  USERS ||--o| CUSTOMERS : owns
+  CUSTOMERS ||--o{ MOTORCYCLES : has
+  CUSTOMERS ||--o{ BOOKINGS : creates
+  MOTORCYCLES ||--o{ BOOKINGS : receives
+  SERVICES ||--o{ BOOKINGS : selected
+  MECHANICS ||--o{ BOOKINGS : handles
+  BOOKINGS ||--o{ BOOKING_DETAILS : contains
+  BOOKINGS ||--o| SERVICE_HISTORIES : generates
+  BOOKINGS ||--o| TRANSACTIONS : generates

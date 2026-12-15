@@ -1,0 +1,12 @@
+flowchart TD
+  A[Login Pelanggan] --> B[Pilih Motor]
+  B --> C[Pilih Layanan]
+  C --> D[Pilih Tanggal & Jam]
+  D --> E{Slot Penuh?}
+  E -->|Ya| D
+  E -->|Tidak| F[Simpan Booking]
+  F --> G[Status Menunggu]
+  G --> H[Admin Konfirmasi]
+  H --> I[Dikerjakan]
+  I --> J[Selesai]
+  J --> K[Buat Riwayat & Transaksi]

@@ -1,0 +1,20 @@
+%PDF-1.4
+1 0 obj<< /Type /Catalog /Pages 2 0 R >>endobj
+2 0 obj<< /Type /Pages /Kids [3 0 R] /Count 1 >>endobj
+3 0 obj<< /Type /Page /Parent 2 0 R /MediaBox [0 0 595 842] /Resources << /Font << /F1 4 0 R >> >> /Contents 5 0 R >>endobj
+4 0 obj<< /Type /Font /Subtype /Type1 /BaseFont /Helvetica >>endobj
+5 0 obj<< /Length 1509 >>stream
+BT /F1 12 Tf 50 790 Td 14 TL (SISTEM INFORMASI BOOKING SERVICE BENGKEL HONDA BINTANG MOTOR BERBASIS WEB) Tj T* () Tj T* (BAB I PENDAHULUAN) Tj T* (Latar Belakang: Aplikasi booking digital dibutuhkan untuk mengelola jadwal service dan status pekerjaan.) Tj T* (Identifikasi Masalah: Pencatatan manual berisiko benturan jadwal dan sulit dilacak.) Tj T* (Rumusan Masalah: Bagaimana mengelola akun, motor, layanan, booking, riwayat, transaksi, dan laporan secara terintegrasi?) Tj T* (BAB II LANDASAN TEORI) Tj T* (Sistem Informasi: Mengolah data menjadi informasi operasional.) Tj T* (Website dan Booking Online: Pelanggan dapat memilih layanan dan jadwal dari browser.) Tj T* (Laravel dan MySQL: Framework dan database relasional yang digunakan.) Tj T* (BAB III ANALISIS DAN PERANCANGAN) Tj T* (Use Case: Pemisahan akses Admin dan Pelanggan.) Tj T* (Flowchart: Login, pilih motor, pilih layanan, pilih jadwal, validasi slot, konfirmasi admin, dikerjakan, selesai.) Tj T* (BAB IV IMPLEMENTASI DAN PENGUJIAN) Tj T* (Migration dan seeder berhasil.) Tj T* (Enam PHPUnit test lulus.) Tj T* (Role pelanggan dibatasi dengan akses 403 ke halaman admin.) Tj T* (Screenshot tersedia di docs/screenshots/.) Tj T* (BAB V PENUTUP) Tj T* (Kesimpulan: Aplikasi booking berhasil diimplementasikan.) Tj T* (Saran: Gunakan MySQL cloud, ganti password default, aktifkan HTTPS dan backup database.) Tj T* (DAFTAR PUSTAKA) Tj T* (Laravel Documentation, MySQL Documentation, Bootstrap Documentation, Chart.js Documentation.) Tj T* ET
+endstream endobj
+xref
+0 6
+0000000000 65535 f 
+0000000009 00000 n 
+0000000056 00000 n 
+0000000111 00000 n 
+0000000235 00000 n 
+0000000303 00000 n 
+trailer<< /Size 6 /Root 1 0 R >>
+startxref
+1862
+%%EOF
