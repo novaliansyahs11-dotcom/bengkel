@@ -36,6 +36,7 @@ php artisan test
 3. Tambahkan MySQL cloud yang kompatibel.
 4. Isi `APP_KEY`, `APP_ENV`, `APP_DEBUG`, `APP_URL`, `DB_HOST`, `DB_PORT`, `DB_DATABASE`, `DB_USERNAME`, dan `DB_PASSWORD`.
    Tambahkan sertifikat TiDB sebagai Render Secret File dengan lokasi `/etc/secrets/tidb-ca.pem`, lalu atur `MYSQL_ATTR_SSL_CA=/etc/secrets/tidb-ca.pem`. Gunakan port TiDB `4000`.
+   Saat startup, aplikasi menjalankan pemeriksaan TLS dan mencatat hasil aman di Application Logs tanpa menjalankan migration atau seeder. Setelah koneksi terverifikasi, set `TIDB_TLS_DIAGNOSTICS=false` di Render untuk menonaktifkannya.
 5. Jalankan:
 
 ```bash

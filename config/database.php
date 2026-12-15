@@ -4,12 +4,17 @@ use Illuminate\Support\Str;
 
 $mysqlSslCa = env('MYSQL_ATTR_SSL_CA');
 $mysqlUsesSsl = in_array(env('DB_CONNECTION'), ['mysql', 'mariadb'], true);
-$mysqlSslCaConstant = PHP_VERSION_ID >= 80500 && class_exists('\Pdo\Mysql', false)
-    ? \Pdo\Mysql::ATTR_SSL_CA
-    : \PDO::MYSQL_ATTR_SSL_CA;
-$mysqlSslVerifyConstant = PHP_VERSION_ID >= 80500 && class_exists('\Pdo\Mysql', false)
-    ? \Pdo\Mysql::ATTR_SSL_VERIFY_SERVER_CERT
-    : \PDO::MYSQL_ATTR_SSL_VERIFY_SERVER_CERT;
+$mysqlSslCaConstant = null;
+$mysqlSslVerifyConstant = null;
+
+if (extension_loaded('pdo_mysql')) {
+    $mysqlSslCaConstant = PHP_VERSION_ID >= 80500 && class_exists('\Pdo\Mysql', false)
+        ? \Pdo\Mysql::ATTR_SSL_CA
+        : \PDO::MYSQL_ATTR_SSL_CA;
+    $mysqlSslVerifyConstant = PHP_VERSION_ID >= 80500 && class_exists('\Pdo\Mysql', false)
+        ? \Pdo\Mysql::ATTR_SSL_VERIFY_SERVER_CERT
+        : \PDO::MYSQL_ATTR_SSL_VERIFY_SERVER_CERT;
+}
 
 if ($mysqlUsesSsl) {
     if (!is_string($mysqlSslCa) || trim($mysqlSslCa) === '') {
